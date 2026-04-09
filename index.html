@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>نموذج طلب</title>
+  <style>
+    body {
+      font-family: Arial;
+      direction: rtl;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    .container {
+      margin: 20px auto;
+      width: 80%;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 90%;
+      margin: 10px;
+      padding: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    img, video {
+      max-width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>نموذج طلب منتج</h2>
+
+  <input type="text" id="size" placeholder="المقاس">
+  <input type="text" id="weight" placeholder="الوزن">
+  <input type="text" id="length" placeholder="الطول">
+
+  <input type="number" id="price" placeholder="السعر">
+
+  <input type="file" id="imageInput" accept="image/*">
+  <input type="file" id="videoInput" accept="video/*">
+
+  <button onclick="sendWhatsApp()">إرسال واتساب</button>
+
+</div>
+
+<script>
+function sendWhatsApp() {
+  let size = document.getElementById('size').value;
+  let weight = document.getElementById('weight').value;
+  let length = document.getElementById('length').value;
+  let price = document.getElementById('price').value;
+
+  let message = `طلب جديد:%0A` +
+                `المقاس: ${size}%0A` +
+                `الوزن: ${weight}%0A` +
+                `الطول: ${length}%0A` +
+                `السعر: ${price}`;
+
+  let phone = "201026482060";
+
+  let url = `https://wa.me/${phone}?text=${message}`;
+
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
